@@ -1,0 +1,60 @@
+{
+  "name": "full-ecommerce-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "install:all": "npm run install:frontend && npm run install:backend",
+    "install:backend": "npm install",
+    "install:frontend": "cd frontend && npm install && cd ..",
+    "postinstall": "npm run install:frontend",
+    "build": "npm run build:backend && npm run build:frontend",
+    "dev:backend:old": "nodemon backend/index.ts",
+    "dev:backend": "tsc-watch --onSuccess \"node ./dist/index.js\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:backend": "tsc",
+    "build:frontend": "cd frontend && npm run build",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "eslint backend --ext .ts,.tsx,.jsx,.tsx",
+    "lint:frontend": "cd frontend && eslint backend --ext .ts,.tsx,.jsx,.tsx"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@types/bcryptjs": "^3.0.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.15.1",
+    "morgan": "^1.10.0",
+    "nodemailer": "^7.0.3",
+    "tsc-watch": "^7.1.1",
+    "winston": "^3.17.0",
+    "zod": "^3.25.51"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.2",
+    "@types/jsonwebtoken": "^9.0.9",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.15.29",
+    "@types/nodemailer": "^6.4.17",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.28.0",
+    "globals": "^16.2.0",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.1"
+  }
+}

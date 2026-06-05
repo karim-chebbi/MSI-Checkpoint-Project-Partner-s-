@@ -1,0 +1,34 @@
+name: PR Build
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Backend dependencies
+        run: npm run install:backend
+
+      - name: Install Frontend dependencies
+        run: npm run install:frontend
+
+      - name: Build Frontend
+        run: npm run build:frontend
+
+      - name: Build Backend
+        run: npm run build:backend
+
+      - name: On Success
+        run: echo "Build completed successfully!"
